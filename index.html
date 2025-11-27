@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AkbarWangi - Parfum Maskulin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .product-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+        }
+        
+        .modal {
+            transition: opacity 0.3s ease;
+        }
+        
+        .modal-content {
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+        
+        .modal.active .modal-content {
+            transform: scale(1);
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 0.2;
+            }
+            50% {
+                opacity: 0.3;
+            }
+        }
+        
+        .animate-pulse {
+            animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Hero Section -->
+    <section class="gradient-bg text-white py-16 md:py-24">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <h1 class="hero-title text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
+                        Rasakan seni <span class="text-amber-400">parfum maskulin</span>
+                    </h1>
+                    <p class="text-xl mb-8 text-gray-200">
+                        Berani, abadi, dan unik untuk Anda. Parfum handcrafted yang dirancang untuk menangkap esensi maskulinitas yang berani dan elegansi yang tak lekang waktu.
+                    </p>
+                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                        <button class="bg-amber-500 hover:bg-amber-600 text-gray-900 font-semibold py-3 px-8 rounded-full transition duration-300 transform hover:scale-105">
+                            Jelajahi Koleksi
+                        </button>
+                        <button class="border-2 border-white hover:bg-white hover:text-gray-900 text-white font-semibold py-3 px-8 rounded-full transition duration-300">
+                            Pelajari Lebih Lanjut
+                        </button>
+                    </div>
+                    <div class="mt-12 flex items-center">
+                        <div class="mr-6">
+                            <p class="text-3xl font-bold">1831+</p>
+                            <p class="text-gray-300">Aroma Terkurasi</p>
+                        </div>
+                        <div class="border-l border-gray-500 h-12 mx-4"></div>
+                        <div>
+                            <p class="text-gray-300">Di AkbarWangi kami mendefinisikan ulang maskulinitas melalui seni parfum</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <div class="relative">
+                        <div class="w-80 h-80 bg-gradient-to-br from-amber-400 to-amber-600 rounded-full opacity-20 blur-3xl absolute -top-10 -right-10 animate-pulse"></div>
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?w=500&h=600&fit=crop" 
+                                 alt="Parfum Mewah" 
+                                 class="w-96 h-[500px] object-cover rounded-2xl shadow-2xl border-4 border-amber-400/30">
+                            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-6 rounded-b-2xl">
+                                <h3 class="text-2xl font-bold mb-2">Esensi Utama</h3>
+                                <p class="text-gray-200 text-sm">
+                                    Dikurasi untuk pria modern
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Catalogue -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="text-center mb-12">
+                <h2 class="hero-title text-3xl md:text-4xl font-bold text-gray-800 mb-4">Koleksi Signature Kami</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    Tenggelamkan diri Anda dalam harmoni berani dari aroma abadi yang dikurasi dengan bahan-bahan mewah untuk mendefinisikan ulang esensi Anda dan meningkatkan kepercayaan diri Anda.
+                </p>
+            </div>
+            
+            <div id="product-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Products will be loaded here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Detail Modal -->
+    <div id="product-modal" class="modal fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center p-4 z-50 opacity-0 pointer-events-none">
+        <div class="modal-content bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden shadow-2xl flex flex-col md:flex-row">
+            <!-- Image Section - Left Side -->
+            <div class="md:w-2/5 relative shrink-0">
+                <button id="close-modal" class="absolute top-4 right-4 z-10 bg-white/90 backdrop-blur-sm text-gray-800 hover:bg-white hover:text-gray-900 w-10 h-10 rounded-full flex items-center justify-center transition duration-300 shadow-lg">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div class="h-full min-h-[400px] md:min-h-full">
+                    <img id="modal-image" src="" alt="" class="w-full h-full object-cover">
+                </div>
+            </div>
+            
+            <!-- Content Section - Right Side -->
+            <div class="md:w-3/5 p-8 flex flex-col overflow-y-auto">
+                <div class="flex-1">
+                    <h3 id="modal-title" class="text-3xl font-bold text-gray-800 mb-3"></h3>
+                    <p id="modal-description" class="text-gray-600 mb-6 leading-relaxed"></p>
+                    
+                    <div class="mb-6">
+                        <h4 class="font-semibold text-gray-800 mb-3 text-lg">Catatan Aroma</h4>
+                        <div id="modal-notes" class="flex flex-wrap gap-2"></div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-gray-800 mb-2 text-sm">Ketahanan</h4>
+                            <p id="modal-longevity" class="text-gray-600"></p>
+                        </div>
+                        
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-gray-800 mb-2 text-sm">Daya Sebar</h4>
+                            <p id="modal-sillage" class="text-gray-600"></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Price and Action - Bottom -->
+                <div class="border-t border-gray-200 pt-6 mt-auto">
+                    <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
+                        <span id="modal-price" class="text-3xl font-bold text-gray-900"></span>
+                        <a id="whatsapp-link" href="#" target="_blank" class="bg-green-500 hover:bg-green-600 text-white py-3 px-6 rounded-full transition duration-300 text-sm flex items-center shadow-lg hover:shadow-xl transform hover:scale-105">
+                            <i class="fab fa-whatsapp mr-2 text-lg"></i> Tanya via WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <h2 class="hero-title text-2xl font-bold">AkbarWangi</h2>
+                    <p class="text-gray-400 mt-2">Mendefinisikan ulang maskulinitas melalui seni parfum</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                        <i class="fab fa-facebook text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                        <i class="fab fa-twitter text-xl"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 AkbarWangi. Hak cipta dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Data produk
+        const products = [
+            {
+                id: 1,
+                name: "Prague 2e Journey",
+                fullName: "AkbarWangi: Prague 2e Journey",
+                description: "Perpaduan canggih dari aroma kayu dan rempah yang membangkitkan elegansi abadi arsitektur Eropa.",
+                image: "./gambar/parfum.webp",
+                price: "Rp 1.299.000",
+                status: "Terlaris",
+                notes: ["Cendana", "Lada Hitam", "Amber", "Kayu Cedar", "Vanilla"],
+                longevity: "8-10 jam",
+                sillage: "Sedang hingga Kuat"
+            },
+            {
+                id: 2,
+                name: "Stomcone",
+                fullName: "AkbarWangi: Stomcone",
+                description: "Parfum yang berani dan energik dengan aroma citrus teratas dan dasar musk hangat yang menarik perhatian.",
+                image: "./gambar/parfum.webp",
+                price: "Rp 1.099.000",
+                status: "Baru",
+                notes: ["Bergamot", "Grapefruit", "Kapulaga", "Vetiver", "Musk"],
+                longevity: "6-8 jam",
+                sillage: "Sedang"
+            },
+            {
+                id: 3,
+                name: "Pep Up",
+                fullName: "AkbarWangi: Pep Up",
+                description: "Aroma menyegarkan dengan catatan herbal segar dan sentuhan aquatic halus untuk kepercayaan diri sehari-hari.",
+                image: "./gambar/parfum.webp",
+                price: "Rp 999.000",
+                status: "Populer",
+                notes: ["Lavender", "Rosemary", "Aroma Laut", "Ambergris", "Oakmoss"],
+                longevity: "7-9 jam",
+                sillage: "Ringan hingga Sedang"
+            },
+            {
+                id: 4,
+                name: "Sightabitualism",
+                fullName: "AkbarWangi: Sightabitualism",
+                description: "Parfum kompleks berlapis yang berkembang sepanjang hari, mengungkapkan berbagai sisi karakternya.",
+                image: "./gambar/parfum.webp",
+                price: "Rp 1.399.000",
+                status: "Terbatas",
+                notes: ["Kulit", "Tembakau", "Patchouli", "Dupa", "Oud"],
+                longevity: "10-12 jam",
+                sillage: "Kuat"
+            },
+            {
+                id: 5,
+                name: "Essenzorii",
+                fullName: "Koleksi Essenzorii",
+                description: "Lini paling eksklusif kami, menampilkan bahan langka dan akor kompleks untuk pria yang cerdas.",
+                image: "./gambar/parfum.webp",
+                price: "Rp 1.899.000",
+                status: "Premium",
+                notes: ["Saffron", "Mawar", "Oud", "Kayu Amber", "Tonka Bean"],
+                longevity: "12+ jam",
+                sillage: "Sangat Kuat"
+            },
+            {
+                id: 6,
+                name: "Acara Privat",
+                fullName: "Koleksi Privat",
+                description: "Parfum kustom dan acara privat untuk mereka yang mencari pengalaman aroma yang benar-benar unik.",
+                image: "./gambar/parfum.webp",
+                price: "Custom",
+                status: "Eksklusif",
+                notes: ["Racikan Custom", "Personal", "Bahan Mewah", "Akor Unik"],
+                longevity: "Bervariasi",
+                sillage: "Bervariasi"
+            }
+        ];
+
+        // DOM Elements
+        const productContainer = document.getElementById('product-container');
+        const modal = document.getElementById('product-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalImage = document.getElementById('modal-image');
+        const modalDescription = document.getElementById('modal-description');
+        const modalNotes = document.getElementById('modal-notes');
+        const modalLongevity = document.getElementById('modal-longevity');
+        const modalSillage = document.getElementById('modal-sillage');
+        const modalPrice = document.getElementById('modal-price');
+        const whatsappLink = document.getElementById('whatsapp-link');
+        const closeModal = document.getElementById('close-modal');
+
+        // Render produk
+        function renderProducts() {
+            productContainer.innerHTML = '';
+            
+            products.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100';
+                productCard.innerHTML = `
+                    <div class="aspect-[4/5] overflow-hidden">
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-gray-800">${product.fullName}</h3>
+                            <span class="bg-amber-100 text-amber-800 text-sm font-semibold px-2 py-1 rounded">${product.status}</span>
+                        </div>
+                        <p class="text-gray-600 mb-6">${product.description}</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-gray-900">${product.price}</span>
+                            <button class="view-details bg-gray-800 hover:bg-gray-900 text-white py-2 px-4 rounded-full transition duration-300 text-sm" data-id="${product.id}">
+                                Lihat Detail
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                productContainer.appendChild(productCard);
+            });
+            
+            // Tambahkan event listener untuk tombol view details
+            document.querySelectorAll('.view-details').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    openProductModal(productId);
+                });
+            });
+        }
+
+        // Buka modal produk
+        function openProductModal(productId) {
+            const product = products.find(p => p.id === productId);
+            
+            if (product) {
+                modalTitle.textContent = product.fullName;
+                modalImage.src = product.image;
+                modalImage.alt = product.name;
+                modalDescription.textContent = product.description;
+                modalPrice.textContent = product.price;
+                modalLongevity.textContent = product.longevity;
+                modalSillage.textContent = product.sillage;
+                
+                // Render notes
+                modalNotes.innerHTML = '';
+                product.notes.forEach(note => {
+                    const noteElement = document.createElement('span');
+                    noteElement.className = 'bg-gray-100 text-gray-800 text-sm px-3 py-1 rounded-full';
+                    noteElement.textContent = note;
+                    modalNotes.appendChild(noteElement);
+                });
+                
+                // Set WhatsApp link
+                const message = `Halo, saya tertarik dengan ${product.fullName}. Bisakah Anda memberikan informasi lebih lanjut?`;
+                const encodedMessage = encodeURIComponent(message);
+                whatsappLink.href = `https://wa.me/?text=${encodedMessage}`;
+                
+                // Tampilkan modal
+                modal.classList.add('active');
+                modal.classList.remove('opacity-0', 'pointer-events-none');
+                modal.classList.add('opacity-100');
+            }
+        }
+
+        // Tutup modal
+        function closeProductModal() {
+            modal.classList.remove('active', 'opacity-100');
+            modal.classList.add('opacity-0', 'pointer-events-none');
+        }
+
+        // Event listeners
+        closeModal.addEventListener('click', closeProductModal);
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                closeProductModal();
+            }
+        });
+
+        // Inisialisasi
+        document.addEventListener('DOMContentLoaded', function() {
+            renderProducts();
+        });
+    </script>
+</body>
+</html>
